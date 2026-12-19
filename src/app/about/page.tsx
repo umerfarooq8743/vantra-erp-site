@@ -7,6 +7,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { AboutSection } from "@/components/sections/about-section";
 import { IndustriesSection } from "@/components/sections/industries-section";
 import { FinalCtaSection } from "@/components/sections/final-cta-section";
+import { AuthorSpotlight } from "@/components/layout/author-credit";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -95,6 +96,7 @@ export default function AboutPage() {
         </Container>
       </Section>
       <IndustriesSection />
+      <AuthorSpotlight />
       <FinalCtaSection />
     </>
   );
