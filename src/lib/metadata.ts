@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { authorPersonJsonLd } from "@/data/author";
 import { siteConfig } from "@/data/site-config";
 import { features } from "@/data/features";
 import type { FaqItem } from "@/types/product";
@@ -30,6 +31,7 @@ export function siteJsonLd() {
       name: siteConfig.name,
       url: siteConfig.url,
       description: siteConfig.description,
+      creator: authorPersonJsonLd(),
       inLanguage: "en",
     },
     {
@@ -43,6 +45,7 @@ export function siteJsonLd() {
       operatingSystem: "Web browser",
       url: siteConfig.url,
       description: siteConfig.description,
+      author: { "@id": authorPersonJsonLd()["@id"] },
       featureList: features.map((feature) => feature.title),
       audience: { "@type": "BusinessAudience", audienceType: "Retail, wholesale and distribution businesses" },
     },
