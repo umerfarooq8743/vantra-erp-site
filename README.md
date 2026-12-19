@@ -119,3 +119,13 @@ The browser scripts use `playwright-core` with the installed Chrome (`CHROME_PAT
 - No testimonials, customer names, logos, case studies, ratings, pricing, user counts, certifications or uptime claims: none are documented. Scenarios are labelled illustrative; the QA baseline is labelled as documentation-reported.
 - Manufacturing, CRM and SMS/WhatsApp messaging are described as outside the ERP's current scope. The WhatsApp button on this site is only a contact channel.
 - Demo data must keep reconciling; `tests/demo-data.test.mts` and `tests/report-tables.test.mts` enforce it.
+
+## Author
+
+Designed and engineered by **Umer Farooq**, full-stack software engineer.
+
+- Portfolio: <https://dev-umerfarooq.vercel.app>
+- GitHub: [@umerfarooq8743](https://github.com/umerfarooq8743)
+- LinkedIn: [umerfarooq-dev](https://www.linkedin.com/in/umerfarooq-dev)
+
+The credit comes from one source, `src/data/author.ts`, and is rendered into the footer, the About page, page metadata (`author`, `creator`), JSON-LD (`Person`) and `/humans.txt`. Change it there and every mention follows.
