@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "@/styles/splash.css";
+import { authorMetadata } from "@/data/author";
 import { siteConfig } from "@/data/site-config";
 import { siteJsonLd } from "@/lib/metadata";
 import { themeInitScript } from "@/lib/theme";
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
   title: { default: siteConfig.seo.title, template: `%s · ${siteConfig.name}` },
   description: siteConfig.seo.description,
   applicationName: siteConfig.name,
+  ...authorMetadata(),
+  publisher: siteConfig.name,
   keywords: ["ERP", "ERP software", "point of sale", "inventory management", "accounting software", "retail", "wholesale", "distribution", "multi-company"],
   openGraph: { siteName: siteConfig.name, type: "website", locale: siteConfig.locale },
   twitter: { card: "summary_large_image" },

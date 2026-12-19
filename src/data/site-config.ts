@@ -1,6 +1,7 @@
 // The one place for product identity, contact channels, URLs and SEO defaults.
 // Contact values come from NEXT_PUBLIC_* environment variables (see .env.example).
 // Nothing here is invented: an empty value hides that channel on the site.
+import { author } from "@/data/author";
 import { buildWhatsAppUrl, normalizeWhatsAppNumber } from "@/lib/whatsapp";
 import { buildTelUrl, isValidEmail } from "@/lib/validation";
 import type { ContactChannels } from "@/types/contact";
@@ -23,7 +24,7 @@ export const siteConfig = {
   tagline: "One Platform. Complete Business Control.",
   description:
     "Manage sales, purchases, inventory, POS, and accounting with Vantra ERP. A unified multi-company ERP platform for retail, wholesale, and distribution businesses.",
-  maintainer: "Umer Farooq",
+  maintainer: author.name,
   locale: "en_US",
   seo: {
     title: "Vantra ERP | Complete Business Management & ERP Software",

@@ -1,5 +1,6 @@
 // Product facts from DOCUMENTATION.md and AUDIT_REPORT.md (both revised
 // 2026-11-09). Keep this file in step with those documents.
+import { author } from "./author.ts";
 
 export const productFacts = {
   name: "Vantra ERP",
@@ -8,7 +9,7 @@ export const productFacts = {
   category: "Multi-company trading ERP",
   audience: ["Retail", "Wholesale", "Distribution"],
   audienceSummary: "Small and mid-sized trading businesses",
-  maintainer: "Umer Farooq",
+  maintainer: author.name,
   defaultCurrency: "PKR (Rs), configurable per company",
   documentsUpdated: "9 November 2026",
   auditUpdated: "9 November 2026",

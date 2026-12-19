@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footerNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { getContactChannels } from "@/data/site-config";
+import { AuthorCredit } from "./author-credit";
 import { Logo } from "./logo";
 
 export function Footer() {
@@ -48,11 +49,11 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-[var(--container-wide)] flex-col gap-2 px-[var(--gutter)] py-5 text-xs text-fg-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-[var(--container-wide)] flex-col gap-3 px-[var(--gutter)] py-5 text-xs text-fg-3 lg:flex-row lg:items-center lg:justify-between">
           <p>
             {siteConfig.name} {siteConfig.version} · formerly {siteConfig.formerName}. Product previews on this site use synthetic demonstration data.
           </p>
-          <p>Repository maintained by {siteConfig.maintainer}.</p>
+          <AuthorCredit />
         </div>
       </div>
     </footer>
