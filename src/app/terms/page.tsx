@@ -27,7 +27,7 @@ export default function TermsPage() {
           <ul>
             <li>All names, products, figures and documents in the product previews are synthetic demonstration data. They are not customer data or customer results.</li>
             <li>The previews are recreated interfaces that run in your browser. They do not connect to any Vantra ERP installation and do not save anything.</li>
-            <li>Illustrative business scenarios are product walkthroughs, not case studies of real customers.</li>
+            <li>Illustrative business scenarios show how the product works; they are not case studies of real customers.</li>
           </ul>
         </section>
         <section>

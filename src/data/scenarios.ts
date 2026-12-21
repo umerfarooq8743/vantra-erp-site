@@ -1,6 +1,6 @@
 import type { Scenario } from "@/types/product";
 
-/** Illustrative business scenarios. Product walkthroughs, not customer case studies. */
+/** Illustrative business scenarios showing how the product works, not customer case studies. */
 export const scenarios: Scenario[] = [
   {
     id: "retail",

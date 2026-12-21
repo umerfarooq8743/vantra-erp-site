@@ -8,7 +8,7 @@ export const mainNav: NavItem[] = [
   { label: "Industries", href: "/#industries", section: "industries", description: "Retail, wholesale and distribution" },
   { label: "Technology", href: "/#technology", section: "technology", description: "Architecture and stack" },
   { label: "FAQ", href: "/#faq", section: "faq", description: "Twenty answers from the documentation" },
-  { label: "Contact", href: "/#contact", section: "contact", description: "Request a demo or talk to us" },
+  { label: "Contact", href: "/#contact", section: "contact", description: "Get software like this built" },
 ];
 
 /** Section ids the navbar highlights while scrolling the homepage. */
@@ -35,7 +35,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Get in touch",
     items: [
-      { label: "Request a demo", href: "/contact" },
+      { label: "Get software like this", href: "/contact" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
     ],

@@ -9,6 +9,7 @@ import type { NavItem } from "@/data/navigation";
 import { buttonClasses } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
+import { showcaseNotice } from "@/data/showcase-notice";
 
 const HOME: NavItem = { label: "Home", href: "/" };
 const ABOUT: NavItem = { label: "About", href: "/about", description: "Product history and facts" };
@@ -112,8 +113,8 @@ export function MobileNavigation({ items, active }: { items: NavItem[]; active: 
                 })}
               </ul>
               <ThemeToggle withLabel className="mt-auto mb-3 w-full" />
-              <Link href="/#contact" onClick={() => setOpen(false)} className={buttonClasses("primary", "md", "w-full")}>
-                Request a Demo
+              <Link href={showcaseNotice.cta.href} onClick={() => setOpen(false)} className={buttonClasses("primary", "md", "w-full")}>
+                {showcaseNotice.cta.label}
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
             </m.div>

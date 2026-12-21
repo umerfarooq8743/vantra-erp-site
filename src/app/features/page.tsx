@@ -6,6 +6,7 @@ import { BenefitsSection } from "@/components/sections/benefits-section";
 import { ComparisonSection } from "@/components/sections/comparison-section";
 import { GallerySection } from "@/components/sections/gallery-section";
 import { FinalCtaSection } from "@/components/sections/final-cta-section";
+import { showcaseNotice } from "@/data/showcase-notice";
 
 export const metadata = pageMetadata({
   title: "Features",
@@ -25,7 +26,7 @@ export default function FeaturesPage() {
         description="Twenty capabilities that share one set of records. Each one is documented and part of Vantra ERP 2.0.0 today."
       >
         <div className="flex flex-wrap gap-3">
-          <LinkButton href="/#contact">Request a Demo</LinkButton>
+          <LinkButton href={showcaseNotice.cta.href}>{showcaseNotice.cta.label}</LinkButton>
           <LinkButton href="#product" variant="secondary">
             Explore the screens
           </LinkButton>

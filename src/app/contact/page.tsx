@@ -3,8 +3,8 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { FaqSection } from "@/components/sections/faq-section";
 
 export const metadata = pageMetadata({
-  title: "Request a demo",
-  description: "Request a Vantra ERP demonstration. Tell us about your retail, wholesale or distribution business and continue on WhatsApp or email.",
+  title: "Get software like this",
+  description: "This website is a showcase of Vantra ERP. Want software like it for your retail, wholesale or distribution business, or have a question about a screen? Continue on WhatsApp or email.",
   path: "/contact",
 });
 

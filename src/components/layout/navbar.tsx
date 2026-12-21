@@ -11,6 +11,7 @@ import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { MobileNavigation } from "./mobile-navigation";
+import { showcaseNotice } from "@/data/showcase-notice";
 
 /** Sticky header: transparent over the hero, a glass bar once the page scrolls. */
 export function Navbar() {
@@ -59,8 +60,8 @@ export function Navbar() {
         </ul>
         <div className="flex items-center gap-2">
           <ThemeToggle className="hidden sm:inline-flex" />
-          <LinkButton href="/#contact" size="sm" className="hidden sm:inline-flex">
-            Request a Demo
+          <LinkButton href={showcaseNotice.cta.href} size="sm" className="hidden sm:inline-flex">
+            {showcaseNotice.cta.label}
           </LinkButton>
           <MobileNavigation items={mainNav} active={active} />
         </div>

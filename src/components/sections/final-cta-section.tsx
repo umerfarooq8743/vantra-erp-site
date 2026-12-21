@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/animations/reveal";
+import { showcaseNotice } from "@/data/showcase-notice";
 
 export function FinalCtaSection() {
   return (
@@ -16,17 +17,17 @@ export function FinalCtaSection() {
                 Bring your operations, inventory and finances <span className="text-gradient">together.</span>
               </h2>
               <p className="type-lead mx-auto mt-5 max-w-xl">
-                Vantra ERP is where trading businesses run sales, purchasing, stock, the POS counter and the books as one connected system. See it working on demo data, with your own questions.
+                Vantra ERP runs sales, purchasing, stock, the POS counter and the books as one connected system. This site is a showcase — explore every screen, and if you want software like this for your business, get in touch.
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-                <LinkButton href="/#contact" size="lg">
-                  Request a Demo <ArrowRight aria-hidden className="size-4" />
+                <LinkButton href={showcaseNotice.cta.href} size="lg">
+                  {showcaseNotice.cta.label} <ArrowRight aria-hidden className="size-4" />
                 </LinkButton>
                 <LinkButton href="/#product" variant="secondary" size="lg">
                   Explore Vantra ERP
                 </LinkButton>
                 <LinkButton href="/#contact" variant="ghost" size="lg">
-                  Talk to Our Team
+                  Ask a question
                 </LinkButton>
               </div>
             </div>
