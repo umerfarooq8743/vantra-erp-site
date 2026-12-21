@@ -3,7 +3,7 @@ import { Container, Section } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Stagger, StaggerItem } from "@/components/animations/reveal";
 
-/** Getting started as a timeline: what the visitor does, and what the system sets up. */
+/** The software's onboarding as a timeline: what the business owner does, and what the system sets up. */
 export function JourneySection() {
   const systemSteps = new Set([2, 3, 4, 5]);
   return (
@@ -11,9 +11,9 @@ export function JourneySection() {
       <Container>
         <SectionHeading
           id="journey-title"
-          eyebrow="Getting started"
-          title="From sign-up to trading in ten steps"
-          description="The company creator becomes its Owner. Steps marked “automatic” are done by Vantra ERP in the same transaction that creates the company."
+          eyebrow="Inside the software: onboarding"
+          title="How a business goes from account setup to trading in ten steps"
+          description="This is how Vantra ERP onboards a business — on this showcase website there is nothing to sign up for. The company creator becomes its Owner, and steps marked “automatic” are done in the same transaction that creates the company."
         />
         <Stagger as="ol" className="relative mt-12 grid gap-3 md:grid-cols-2">
           <span aria-hidden className="absolute top-2 bottom-2 left-[1.15rem] w-px bg-gradient-to-b from-primary via-accent to-info md:hidden" />

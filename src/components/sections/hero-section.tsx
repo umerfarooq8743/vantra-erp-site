@@ -1,7 +1,8 @@
-import { ArrowRight, CircleCheck, FileCheck2, PackageMinus, Scale } from "lucide-react";
+import { ArrowRight, CircleCheck, Eye, FileCheck2, PackageMinus, Scale } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { DashboardPreview } from "@/components/product/dashboard-preview";
+import { showcaseNotice } from "@/data/showcase-notice";
 
 const trust = ["Multi-company management", "Integrated inventory and accounting", "20 business and financial reports", "Role-based access control"];
 
@@ -30,14 +31,19 @@ export function HeroSection() {
             From sales and purchases to inventory and financial accounting, Vantra ERP connects every part of your trading business in one intelligent platform.
           </p>
           <div className="animate-rise mt-9 flex flex-col items-center justify-center gap-3 [animation-delay:120ms] sm:flex-row">
-            <LinkButton href="/#contact" size="lg" className="w-full sm:w-auto">
-              Request a Demo
+            {/* Exploring comes first: this site is a showcase of the software. */}
+            <LinkButton href="/#product" size="lg" className="w-full sm:w-auto">
+              Explore the screens
               <ArrowRight aria-hidden className="size-4" />
             </LinkButton>
-            <LinkButton href="/#product" variant="secondary" size="lg" className="w-full sm:w-auto">
-              Explore the Platform
+            <LinkButton href={showcaseNotice.cta.href} variant="secondary" size="lg" className="w-full sm:w-auto">
+              {showcaseNotice.cta.label}
             </LinkButton>
           </div>
+          <p className="animate-rise mt-4 inline-flex items-center gap-1.5 text-xs text-fg-3 [animation-delay:160ms]">
+            <Eye aria-hidden className="size-3.5" />
+            {showcaseNotice.hero}
+          </p>
           <ul className="animate-rise mt-8 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-fg-2 [animation-delay:200ms] sm:grid-cols-2 lg:flex lg:justify-center">
             {trust.map((item) => (
               <li key={item} className="flex items-center justify-center gap-2">

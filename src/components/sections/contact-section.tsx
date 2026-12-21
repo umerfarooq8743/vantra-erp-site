@@ -5,12 +5,12 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { InquiryForms } from "@/components/forms/inquiry-forms";
 
 const NEXT_STEPS = [
-  "Choose Request a Demo or Contact Sales and fill in the form. It is checked in your browser first.",
+  "Choose “Get software like this” or “Ask a question” and fill in the form. It is checked in your browser first.",
   "Your inquiry opens in WhatsApp (or your email app) with every detail filled in. You review it and press send.",
-  "The conversation continues there. A walkthrough runs on the product’s demo company, never on real customer data.",
+  "The conversation continues there: what your business needs, and how software like Vantra ERP would be built for it.",
 ];
 
-/** Demo request form plus every configured contact channel. Unconfigured channels are hidden. */
+/** Inquiry form plus every configured contact channel. Unconfigured channels are hidden. */
 export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
   const channels = getContactChannels();
   return (
@@ -22,9 +22,9 @@ export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
               as={headingLevel}
               align="left"
               id="contact-title"
-              eyebrow="Talk to our team"
-              title="See Vantra ERP working on your kind of business"
-              description="Request a demonstration, or discuss your business requirements with us. Tell us how you trade today and we will show you the parts of Vantra ERP that matter to you."
+              eyebrow="Get in touch"
+              title="Want software like Vantra ERP for your business?"
+              description="This website is a showcase: every module and screen above is open to explore, with no sign-up or login. If you want software like this built for how you trade, or have a question about a screen, get in touch."
             />
             <ol className="mt-8 space-y-3">
               {NEXT_STEPS.map((step, i) => (

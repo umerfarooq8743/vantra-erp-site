@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { InquiryKind } from "@/lib/validation";
+import { INQUIRY_KINDS, type InquiryKind } from "@/lib/validation";
 import { TabPanel, Tabs } from "@/components/ui/tabs";
 import { InquiryForm, type InquiryChannels } from "./inquiry-form";
 
-/** Request a Demo and Contact Sales, as two tabs over the same validated form. */
+/** "Get software like this" and "Ask a question", as two tabs over the same validated form. */
 export function InquiryForms({ channels }: { channels: InquiryChannels }) {
-  const [kind, setKind] = useState<InquiryKind>("demo");
+  const [kind, setKind] = useState<InquiryKind>("build");
   return (
     <div>
       <Tabs
@@ -17,8 +17,8 @@ export function InquiryForms({ channels }: { channels: InquiryChannels }) {
         onChange={setKind}
         className="mb-6"
         items={[
-          { id: "demo", label: "Request a Demo" },
-          { id: "sales", label: "Contact Sales" },
+          { id: "build", label: INQUIRY_KINDS.build.tab },
+          { id: "question", label: INQUIRY_KINDS.question.tab },
         ]}
       />
       <TabPanel idPrefix="inquiry" activeId={kind}>

@@ -57,10 +57,10 @@ export const workflows: Workflow[] = [
   },
 ];
 
-/** Getting started, from DOCUMENTATION.md §5 and §8.1. */
+/** How the software onboards a business, from DOCUMENTATION.md §5 and §8.1. */
 export const journey: JourneyStep[] = [
-  { title: "Sign up", description: "Create an account; you are signed in automatically." },
-  { title: "Create a company", description: "One sign-in can create and run several companies. The creator becomes the company’s Owner." },
+  { title: "Account setup", description: "The business owner creates an account in the software and is signed in automatically." },
+  { title: "Create a company", description: "One account can create and run several companies. The creator becomes the company’s Owner." },
   { title: "Chart of accounts initialised", description: "An 18-account chart with groups is seeded in the same transaction." },
   { title: "Main Warehouse created", description: "A first warehouse is ready for stock straight away." },
   { title: "Walk-in Customer created", description: "Counter sales have a customer from day one." },

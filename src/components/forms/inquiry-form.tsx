@@ -5,6 +5,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { Copy, Mail, MessageCircle, Send } from "lucide-react";
 import {
   BUSINESS_TYPES,
+  INQUIRY_KINDS,
   INQUIRY_TYPES,
   buildMailtoUrl,
   formatInquiryMessage,
@@ -25,7 +26,7 @@ const ORDER: InquiryField[] = ["name", "businessName", "email", "phone", "busine
 type Handoff = { channel: "whatsapp" | "email" | "none"; url: string | null; message: string };
 
 /**
- * Demo request / contact form. It validates, then hands the inquiry to a
+ * Inquiry form ("Get software like this" / "Ask a question"). It validates, then hands the inquiry to a
  * configured channel (WhatsApp first, then the visitor's email app). Nothing
  * is stored or sent by this website.
  */
@@ -37,7 +38,7 @@ export function InquiryForm({ kind, channels }: { kind: InquiryKind; channels: I
     email: "",
     phone: "",
     businessType: "",
-    inquiryType: kind === "demo" ? "Product demonstration" : "Sales inquiry",
+    inquiryType: INQUIRY_KINDS[kind].defaultType,
     message: "",
   });
   const [errors, setErrors] = useState<InquiryErrors>({});
@@ -47,7 +48,7 @@ export function InquiryForm({ kind, channels }: { kind: InquiryKind; channels: I
   const formRef = useRef<HTMLFormElement>(null);
 
   const id = (field: InquiryField) => `${uid}-${field}`;
-  const subject = kind === "demo" ? "Vantra ERP demo request" : "Vantra ERP sales inquiry";
+  const subject = INQUIRY_KINDS[kind].subject;
 
   function update(field: InquiryField, value: string) {
     const next = { ...values, [field]: value };
@@ -136,9 +137,9 @@ export function InquiryForm({ kind, channels }: { kind: InquiryKind; channels: I
         </FormField>
         <FormField
           id={id("message")}
-          label={kind === "demo" ? "What would you like to see?" : "Your requirements"}
-          required={kind === "sales"}
-          hint={kind === "demo" ? "For example: number of warehouses, POS counters, or companies." : "Tell us about your business, warehouses, team size and current tools."}
+          label={INQUIRY_KINDS[kind].messageLabel}
+          required={kind === "question"}
+          hint={INQUIRY_KINDS[kind].messageHint}
           error={errors.message}
           className="sm:col-span-2"
         >
@@ -154,7 +155,7 @@ export function InquiryForm({ kind, channels }: { kind: InquiryKind; channels: I
           </p>
           <button type="submit" className={buttonClasses("primary", "md", "shrink-0")}>
             {channels.whatsappDigits ? <MessageCircle aria-hidden className="size-4" /> : channels.email ? <Mail aria-hidden className="size-4" /> : <Send aria-hidden className="size-4" />}
-            {kind === "demo" ? "Request a Demo" : "Contact Sales"}
+            {INQUIRY_KINDS[kind].submit}
           </button>
         </div>
       </form>

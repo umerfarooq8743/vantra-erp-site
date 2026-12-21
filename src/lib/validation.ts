@@ -4,11 +4,41 @@
 export const BUSINESS_TYPES = ["Retail", "Wholesale", "Distribution", "Other trading business"] as const;
 export type BusinessType = (typeof BUSINESS_TYPES)[number];
 
-export const INQUIRY_TYPES = ["Product demonstration", "Sales inquiry", "Implementation question", "Technical question", "General question"] as const;
+export const INQUIRY_TYPES = [
+  "Software like this for my business",
+  "Custom features or changes",
+  "Question about a module or screen",
+  "Technical question",
+  "General question",
+] as const;
 export type InquiryType = (typeof INQUIRY_TYPES)[number];
 
-/** "demo" = Request a Demo form; "sales" = Contact Sales form (message required). */
-export type InquiryKind = "demo" | "sales";
+/** "build" = Get software like this form; "question" = Ask a question form (message required). */
+export type InquiryKind = "build" | "question";
+
+/** Per-form wording, so the form component and the message stay in step. */
+export const INQUIRY_KINDS: Readonly<
+  Record<InquiryKind, { tab: string; submit: string; subject: string; defaultType: InquiryType; messageLabel: string; messageHint: string; closing: string }>
+> = {
+  build: {
+    tab: "Get software like this",
+    submit: "Get software like this",
+    subject: "Software like Vantra ERP",
+    defaultType: "Software like this for my business",
+    messageLabel: "Which modules do you need?",
+    messageHint: "For example: number of warehouses, POS counters, or companies.",
+    closing: "I would like to discuss getting software like this built for my business.",
+  },
+  question: {
+    tab: "Ask a question",
+    submit: "Ask a question",
+    subject: "Question about Vantra ERP",
+    defaultType: "Question about a module or screen",
+    messageLabel: "Your question",
+    messageHint: "Ask about any module or screen, or tell us about your business, warehouses, team size and current tools.",
+    closing: "I would like to discuss my business requirements.",
+  },
+};
 
 export type InquiryInput = {
   name: string;
@@ -64,7 +94,7 @@ export function validateInquiry(input: InquiryInput, kind: InquiryKind): Inquiry
     errors.inquiryType = "Please choose what your inquiry is about.";
   }
 
-  if (kind === "sales" && message.length < 10) {
+  if (kind === "question" && message.length < 10) {
     errors.message = "Please tell us a little more (at least 10 characters).";
   } else if (message.length > 1500) {
     errors.message = "Please keep the message under 1,500 characters.";
@@ -78,9 +108,9 @@ export function validateInquiry(input: InquiryInput, kind: InquiryKind): Inquiry
  */
 export function formatInquiryMessage(input: InquiryInput, kind: InquiryKind, productName = "Vantra ERP"): string {
   const lines = [
-    `Hello ${productName} Team,`,
+    "Hello,",
     "",
-    `I am interested in learning more about ${productName}.`,
+    `I explored the ${productName} showcase and I am interested in software like it.`,
     "",
     `Name: ${input.name.trim()}`,
     `Company: ${input.businessName.trim()}`,
@@ -90,7 +120,7 @@ export function formatInquiryMessage(input: InquiryInput, kind: InquiryKind, pro
   ];
   if (input.phone.trim()) lines.push(`Phone: ${input.phone.trim()}`);
   if (input.message.trim()) lines.push("", "Message:", input.message.trim());
-  lines.push("", kind === "demo" ? "I would like to discuss a product demonstration." : "I would like to discuss my business requirements.", "", "Thank you.");
+  lines.push("", INQUIRY_KINDS[kind].closing, "", "Thank you.");
   return lines.join("\n");
 }
 

@@ -8,6 +8,11 @@ export const faqs: FaqItem[] = [
       "Vantra ERP (formerly Cuba POS V2) is a multi-company business management system. Sales, purchases, inventory, point of sale, accounting, reports, setup and administration work as one application, so a posted document updates stock and the books at the same time.",
   },
   {
+    question: "Is this website the software itself? Do I need to log in?",
+    answer:
+      "No login is needed. This website is a showcase of Vantra ERP, there to give you a clear idea of the software: every module, page and screen here is open to explore, filled with illustrative demo data. If you want software like this for your business, get in touch through the contact form.",
+  },
+  {
     question: "Which businesses can use Vantra ERP?",
     answer: "It is built for small and mid-sized trading businesses: retail, wholesale and distribution. It suits businesses that buy goods, hold them in one or more warehouses, and sell them by invoice or over a counter.",
   },
@@ -81,10 +86,10 @@ export const faqs: FaqItem[] = [
   },
   {
     question: "Does Vantra ERP support manufacturing?",
-    answer: "No. Manufacturing is outside the documented current scope. CRM and SMS / WhatsApp messaging inside the ERP are also out of scope. The WhatsApp button on this website only starts a conversation with our team.",
+    answer: "No. Manufacturing is outside the documented current scope. CRM and SMS / WhatsApp messaging inside the ERP are also out of scope. The WhatsApp button on this website only starts a conversation.",
   },
   {
-    question: "How can I request a demonstration?",
-    answer: "Use the Request a Demo form on this page. It checks your details, then opens your inquiry in WhatsApp (or your email app, where configured) with everything filled in, so you can review it and send it yourself.",
+    question: "How do I get software like this for my business?",
+    answer: "Use the “Get software like this” form on this page. It checks your details, then opens your inquiry in WhatsApp (or your email app, where configured) with everything filled in, so you can review it and send it yourself.",
   },
 ];

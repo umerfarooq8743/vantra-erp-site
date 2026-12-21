@@ -2,6 +2,8 @@
 
 Marketing and product showcase site for **Vantra ERP** (formerly Cuba POS V2), a multi-company trading ERP for retail, wholesale and distribution businesses.
 
+> **This site is a showcase.** It exists to give visitors a clear idea of the software: every module, page and screen is open to explore, and no sign-up or login is ever asked for. Visitors who want software like it are sent to the contact form (“Get software like this”). The wording lives in `src/data/showcase-notice.ts`.
+
 This is a **separate, static, frontend-only** Next.js application. It does not contain, modify or connect to the ERP (Angular + Express + MySQL). It has no database, no backend, no server actions and no secrets.
 
 All product claims come from the ERP's own documentation (`DOCUMENTATION.md`, `AUDIT_REPORT.md`, `PLAN.md`, `WORKLOG.md`, revised 2026-11-09). Product screens are recreated in React and use synthetic demonstration data.
